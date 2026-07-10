@@ -22,13 +22,14 @@
 
 ## Design
 - [11. System Architecture](#11-system-architecture)
-- [12. Class Diagram](#12-class-diagram)
-- [13. Sequence Diagram](#13-sequence-diagram)
-- [14. Data Schema (JSON)](#14-data-schema-json)
+- [12. Wireframe / Prototype](#12-wireframe--prototype)
+- [13. Class Diagram](#13-class-diagram)
+- [14. Sequence Diagram](#14-sequence-diagram)
+- [15. Data Schema (JSON)](#15-data-schema-json)
 
 ## Testing
-- [15. แนวทางการทดสอบระบบ (Testing Approach)](#15-แนวทางการทดสอบระบบ-testing-approach)
-- [16. Test Case – LicenMerch](#16-test-case--licenmerch)
+- [16. แนวทางการทดสอบระบบ (Testing Approach)](#16-แนวทางการทดสอบระบบ-testing-approach)
+- [17. Test Case – LicenMerch](#17-test-case--licenmerch)
 
 ---
 
@@ -384,7 +385,13 @@ flowchart TB
 
 ---
 
-## 12. Class Diagram
+## 12. Wireframe / Prototype
+
+- [Figma: Merchandise Website](https://www.figma.com/design/KWfTF4sHHFVI3LvBiKrWnX/Merchandise-Website?node-id=1-279&t=dbWMCWvkqqb6p134-1)
+
+---
+
+## 13. Class Diagram
 
 ```mermaid
 classDiagram
@@ -644,9 +651,9 @@ classDiagram
 
 ---
 
-## 13. Sequence Diagram
+## 14. Sequence Diagram
 
-### 13.1 Customer : สมัครสมาชิก, เข้าสู่ระบบ, ค้นหา/สั่งซื้อสินค้า, ติดตามสถานะ, รีวิว
+### 14.1 Customer : สมัครสมาชิก, เข้าสู่ระบบ, ค้นหา/สั่งซื้อสินค้า, ติดตามสถานะ, รีวิว
 
 ```mermaid
 sequenceDiagram
@@ -803,7 +810,7 @@ sequenceDiagram
     deactivate UI
 ```
 
-### 13.2 Staff : จัดการสินค้า, ตรวจสอบคำสั่งซื้อ/การชำระเงิน, จัดการสต็อก, แจ้งเตือนสต็อกใกล้หมด
+### 14.2 Staff : จัดการสินค้า, ตรวจสอบคำสั่งซื้อ/การชำระเงิน, จัดการสต็อก, แจ้งเตือนสต็อกใกล้หมด
 
 ```mermaid
 sequenceDiagram
@@ -896,7 +903,7 @@ sequenceDiagram
     end
 ```
 
-### 13.3 Admin : จัดการสิทธิ์ผู้ใช้งาน, ความปลอดภัยระบบ, ตรวจสอบ Log, Dashboard
+### 14.3 Admin : จัดการสิทธิ์ผู้ใช้งาน, ความปลอดภัยระบบ, ตรวจสอบ Log, Dashboard
 
 ```mermaid
 sequenceDiagram
@@ -985,12 +992,12 @@ sequenceDiagram
 
 ---
 
-## 14. Data Schema (JSON)
+## 15. Data Schema (JSON)
 
-> อ้างอิงโครงสร้างตรงจาก Class Diagram (หัวข้อ 12) แปลงเป็น Schema สำหรับ PostgreSQL (Supabase + Row Level Security)
+> อ้างอิงโครงสร้างตรงจาก Class Diagram (หัวข้อ 13) แปลงเป็น Schema สำหรับ PostgreSQL (Supabase + Row Level Security)
 > รูปแบบ: แต่ละ table มี `fields` (ชื่อ, ชนิดข้อมูล, constraint, คำอธิบาย) และ `relations` (FK ที่เชื่อมไปตารางอื่น)
 
-### 14.0 Enum Types
+### 15.0 Enum Types
 
 ```json
 {
@@ -1006,7 +1013,7 @@ sequenceDiagram
 
 ---
 
-### 14.1 users
+### 15.1 users
 
 รวม Customer / Staff / Admin ไว้ตารางเดียว แยกด้วยคอลัมน์ `role` (แทนการทำ Table Inheritance ตาม Class Diagram)
 
@@ -1035,7 +1042,7 @@ sequenceDiagram
 
 ---
 
-### 14.2 products
+### 15.2 products
 
 ```json
 {
@@ -1067,7 +1074,7 @@ sequenceDiagram
 
 ---
 
-### 14.3 carts
+### 15.3 carts
 
 ```json
 {
@@ -1085,7 +1092,7 @@ sequenceDiagram
 }
 ```
 
-### 14.4 cart_items
+### 15.4 cart_items
 
 ```json
 {
@@ -1107,7 +1114,7 @@ sequenceDiagram
 
 ---
 
-### 14.5 orders
+### 15.5 orders
 
 ```json
 {
@@ -1131,7 +1138,7 @@ sequenceDiagram
 }
 ```
 
-### 14.6 order_items
+### 15.6 order_items
 
 ```json
 {
@@ -1151,7 +1158,7 @@ sequenceDiagram
 }
 ```
 
-### 14.7 payments
+### 15.7 payments
 
 ```json
 {
@@ -1174,7 +1181,7 @@ sequenceDiagram
 
 ---
 
-### 14.8 reviews
+### 15.8 reviews
 
 ```json
 {
@@ -1197,7 +1204,7 @@ sequenceDiagram
 
 ---
 
-### 14.9 inventory
+### 15.9 inventory
 
 ```json
 {
@@ -1217,7 +1224,7 @@ sequenceDiagram
 }
 ```
 
-### 14.10 stock_alerts
+### 15.10 stock_alerts
 
 ```json
 {
@@ -1238,7 +1245,7 @@ sequenceDiagram
 
 ---
 
-### 14.11 system_logs
+### 15.11 system_logs
 
 ```json
 {
@@ -1257,7 +1264,7 @@ sequenceDiagram
 }
 ```
 
-### 14.12 security_settings
+### 15.12 security_settings
 
 ```json
 {
@@ -1276,7 +1283,7 @@ sequenceDiagram
 }
 ```
 
-### 14.13 notifications
+### 15.13 notifications
 
 ```json
 {
@@ -1298,7 +1305,7 @@ sequenceDiagram
 
 ---
 
-### 14.14 Dashboard (Derived / View — ไม่ใช่ Table จริง)
+### 15.14 Dashboard (Derived / View — ไม่ใช่ Table จริง)
 
 Dashboard ไม่มีตารางเก็บข้อมูลของตัวเอง แต่เป็นการ query/aggregate จากตารางอื่นแบบ real-time (เหมาะกับ Materialized View หรือ API endpoint คำนวณสด)
 
@@ -1318,7 +1325,7 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 ---
 
-### 14.15 สรุปความสัมพันธ์ระหว่างตาราง (Entity Relationship Summary)
+### 15.15 สรุปความสัมพันธ์ระหว่างตาราง (Entity Relationship Summary)
 
 | ตารางหลัก | ความสัมพันธ์ | ตารางที่เชื่อม | Cardinality |
 |---|---|---|---|
@@ -1341,7 +1348,7 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 ---
 
-### 14.16 หมายเหตุการออกแบบ (Design Notes)
+### 15.16 หมายเหตุการออกแบบ (Design Notes)
 
 1. ใช้ `role` แทนการทำ Table Inheritance (Customer/Staff/Admin) เพื่อลด complexity ของ RLS Policy บน Supabase — กำหนดสิทธิ์ผ่าน `role` ในตาราง `users` ร่วมกับ RLS Policy per-table
 2. `is_authentic` ในตาราง `products` ถูกอัปเดตโดย Staff เท่านั้น (ควบคุมด้วย RLS Policy หรือ Middleware ตรวจสอบ role = 'STAFF')
@@ -1354,7 +1361,7 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 # Testing
 
-## 15. แนวทางการทดสอบระบบ (Testing Approach)
+## 16. แนวทางการทดสอบระบบ (Testing Approach)
 
 - **Test Type**: User Acceptance Testing (UAT)
 - **Tools**: Manual Testing
@@ -1362,9 +1369,9 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 ---
 
-## 16. Test Case – LicenMerch
+## 17. Test Case – LicenMerch
 
-### 16.1 Customer
+### 17.1 Customer
 
 | รหัส | รายการทดสอบ | Precondition | ขั้นตอนการทดสอบ | Test Data | ผลที่คาดหวัง (Expected Result) | ผ่าน/ไม่ผ่าน |
 |---|---|---|---|---|---|---|
@@ -1397,7 +1404,7 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 ---
 
-### 16.2 Staff
+### 17.2 Staff
 
 | รหัส | รายการทดสอบ | Precondition | ขั้นตอนการทดสอบ | Test Data | ผลที่คาดหวัง (Expected Result) | ผ่าน/ไม่ผ่าน |
 |---|---|---|---|---|---|---|
@@ -1415,7 +1422,7 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 ---
 
-### 16.3 Admin
+### 17.3 Admin
 
 | รหัส | รายการทดสอบ | Precondition | ขั้นตอนการทดสอบ | Test Data | ผลที่คาดหวัง (Expected Result) | ผ่าน/ไม่ผ่าน |
 |---|---|---|---|---|---|---|
@@ -1430,7 +1437,7 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 ---
 
-### 16.4 Authorization / Security (ทดสอบข้าม Role)
+### 17.4 Authorization / Security (ทดสอบข้าม Role)
 
 | รหัส | รายการทดสอบ | Precondition | ขั้นตอนการทดสอบ | Test Data | ผลที่คาดหวัง | ผ่าน/ไม่ผ่าน |
 |---|---|---|---|---|---|---|
@@ -1442,7 +1449,7 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 ---
 
-### 16.5 Integration Test (ข้าม Role / End-to-End Flow)
+### 17.5 Integration Test (ข้าม Role / End-to-End Flow)
 
 | รหัส | รายการทดสอบ | Precondition | ขั้นตอนการทดสอบ | ผลที่คาดหวัง | ผ่าน/ไม่ผ่าน |
 |---|---|---|---|---|---|
@@ -1455,7 +1462,7 @@ Dashboard ไม่มีตารางเก็บข้อมูลของ�
 
 ---
 
-### 16.6 สรุปจำนวน Test Case
+### 17.6 สรุปจำนวน Test Case
 
 | หมวดหมู่ | จำนวนเคส | Positive | Negative/Security |
 |---|---|---|---|
